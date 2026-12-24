@@ -9,6 +9,7 @@ foreach ($n in 1..5) {
     if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     Copy-Item -Recurse -Force (Join-Path $seed "custom_components") (Join-Path $dest "custom_components")
+    Copy-Item -Recurse -Force (Join-Path $seed "config_defaults")   (Join-Path $dest "config_defaults")
     Copy-Item -Force (Join-Path $seed "apporo_seed.sh") (Join-Path $dest "apporo_seed.sh")
     Copy-Item -Force (Join-Path $seed "seed_groups.py") (Join-Path $dest "seed_groups.py")
     Write-Host "synced -> apporo_ha_core_$n\rootfs\opt\apporo_seed"

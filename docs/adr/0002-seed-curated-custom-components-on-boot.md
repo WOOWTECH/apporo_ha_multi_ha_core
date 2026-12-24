@@ -17,6 +17,8 @@ restart.
   times in the repo — an accepted cost of HA's per-add-on rootfs overlay model.
 - Only `custom_components` are seeded. No `configuration.yaml` is seeded; Home Assistant
   generates its own default on first boot, which is functionally equivalent and brand-neutral.
+  *Superseded in 2.4.5 by [ADR 0006](0006-seed-default-configuration.md): a fresh instance now
+  gets the same default configuration files as the Woowtech add-on.*
 - `woow_zha_quirks` is seeded but must be enabled by the user; it is deliberately not
   auto-enabled because its heal task blocks startup on a ZHA-less instance.
 

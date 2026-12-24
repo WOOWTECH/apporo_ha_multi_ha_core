@@ -598,6 +598,46 @@ class SeedTest(unittest.TestCase):
             self.assertEqual((self.cc / name / "manifest.json").read_bytes(), manifest)
         self.assertEqual(self.marker(ZHA_QUIRKS), "seed")
 
+    # --- default configuration files (ADR 0006) ---------------------------
+
+    def defaults(self):
+        d = self.seed / "config_defaults"
+        d.mkdir()
+        for name in ("configuration.yaml", "automations.yaml", "scenes.yaml", "scripts.yaml"):
+            (d / name).write_text(f"# seed {name}\n")
+
+    def test_fresh_instance_gets_the_default_configuration(self):
+        self.defaults()
+        self.run_seed()
+        for name in ("configuration.yaml", "automations.yaml", "scenes.yaml", "scripts.yaml"):
+            self.assertEqual((self.config / name).read_text(), f"# seed {name}\n")
+            self.assertIn(f"[apporo_seed] seeded default: {name}", self.log)
+
+    def test_existing_configuration_gets_no_defaults(self):
+        self.defaults()
+        (self.config / "configuration.yaml").write_text("homeassistant:\n")
+        self.run_seed()
+        self.assertEqual((self.config / "configuration.yaml").read_text(), "homeassistant:\n")
+        for name in ("automations.yaml", "scenes.yaml", "scripts.yaml"):
+            self.assertFalse((self.config / name).exists())
+        self.assertNotIn("seeded default", self.log)
+
+    def test_fresh_instance_keeps_an_existing_default_file(self):
+        self.defaults()
+        (self.config / "scripts.yaml").write_text("user: {}\n")
+        self.run_seed()
+        self.assertEqual((self.config / "scripts.yaml").read_text(), "user: {}\n")
+        self.assertTrue((self.config / "configuration.yaml").exists())
+        self.assertNotIn("seeded default: scripts.yaml", self.log)
+
+    def test_shipped_default_configuration(self):
+        text = (ROOT / "_seed" / "config_defaults" / "configuration.yaml").read_text(encoding="utf-8")
+        keys = re.findall(r"^([a-z_]+):", text, re.M)
+        self.assertEqual(keys, ["default_config", "automation", "script", "scene"])
+        self.assertNotIn("woowtech", text.lower())
+        for name in ("automations.yaml", "scenes.yaml", "scripts.yaml"):
+            self.assertTrue((ROOT / "_seed" / "config_defaults" / name).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

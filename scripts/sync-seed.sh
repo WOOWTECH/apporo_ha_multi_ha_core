@@ -13,6 +13,7 @@ for n in 1 2 3 4 5; do
   rm -rf "${dest}"
   mkdir -p "${dest}"
   cp -a "${SEED}/custom_components" "${dest}/custom_components"
+  cp -a "${SEED}/config_defaults" "${dest}/config_defaults"
   cp -a "${SEED}/apporo_seed.sh" "${dest}/apporo_seed.sh"
   cp -a "${SEED}/seed_groups.py" "${dest}/seed_groups.py"
   chmod +x "${dest}/apporo_seed.sh"

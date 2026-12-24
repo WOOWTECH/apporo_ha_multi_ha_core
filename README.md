@@ -28,12 +28,16 @@ Each add-on:
 
 - Runs a Home Assistant Core image (`ghcr.io/woowtech/apporo-ha:2026.7.2` on amd64, the official
   `ghcr.io/home-assistant/home-assistant:stable` on other architectures).
-- Stores its configuration in its own private add-on config share (`addon_config`), mounted at
-  `/config`, keeping each instance fully isolated from the host's Home Assistant and from the
-  other instances.
+- Stores its configuration in the add-on's own dedicated `addon_config` folder (host
+  `/addon_configs/<slug>`, mounted at `/config`), keeping each instance fully isolated from the
+  host and from the other instances. Uninstalling with "Also remove add-on config and data" off
+  keeps that instance's data (reinstall restores it); on wipes it; updating the add-on keeps it.
 - Comes with a curated set of custom components pre-installed. On first boot the add-on seeds
   them into `/config/custom_components` (seed-if-missing — it never overwrites folders you have
   already added or edited). See [ADR 0002](docs/adr/0002-seed-curated-custom-components-on-boot.md).
+- On a fresh instance (no `configuration.yaml` yet) it also writes a default
+  `configuration.yaml`, `automations.yaml`, `scenes.yaml` and `scripts.yaml`; an existing
+  configuration is never touched. See [ADR 0006](docs/adr/0006-seed-default-configuration.md).
 - Maps the container's `8123/tcp` port to a unique host port (8124–8128).
 
 ## Upgrading to 2.3.0 (breaking change)
