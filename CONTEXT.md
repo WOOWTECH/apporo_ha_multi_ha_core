@@ -44,9 +44,16 @@ one in use is left alone.
 _Avoid_: active, enabled, configured
 
 **Canonical seed** (`_seed/`):
-The single source-of-truth copy of the 21 curated components plus the seed script and manifest.
+The single source-of-truth copy of the 21 curated components plus the seed script, the manifest
+and the **default configuration** files.
 `scripts/sync-seed.sh` materialises it into each instance's `rootfs/opt/apporo_seed/`.
 _Avoid_: master copy, template
+
+**Default configuration** (`_seed/config_defaults/`):
+The `configuration.yaml`, `automations.yaml`, `scenes.yaml` and `scripts.yaml` written into
+`/config` only on a fresh instance (no `configuration.yaml` yet), never over an existing file
+(ADR 0006). Same files as the Woowtech add-on, brand name changed.
+_Avoid_: template config, tenant config
 
 **apporo_seed**:
 The apporo-branded on-boot seeding mechanism: the baked directory (`/opt/apporo_seed`), its

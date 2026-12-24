@@ -23,6 +23,8 @@ replacing unused groups changes nothing a user can see.
 - Only code folders in `custom_components` are ever deleted. Config entries,
   `.storage` and YAML are never touched; any doubt (an unreadable
   `core.config_entries`, a failing check) counts as in use.
+- For the protocol group, a non-empty `/config/dmx`, `/config/knx` or
+  `/config/modbus` counts as in use, whether it is a folder or a regular file.
 - `ha_permission_manager` keeps its domain, so a 2.x folder counts as the
   successor and is never deleted or overwritten; only a 1.x folder is old.
   Once the successor is present in `custom_components`, the entry and storage
